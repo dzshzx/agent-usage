@@ -4,7 +4,7 @@ name: Release
 # （带版本号）和它们的 SHA256SUMS，打下一个版本的附注 tag（vX.Y.Z），再发带这三个文件的 GitHub Release。
 # 版本从最高的纯 vX.Y.Z tag 按 bump 升一档，从 v0.0.1 起；minor、major 只在维护者明说要升时用。
 # 头提交已有发布了的 Release 就失败；只有 tag、Release 没发布（上次发版中途失败）时接着发这一版。
-# 门禁默认不跑（每个提交合入前已过门禁）；gate 打开时先跑 scripts/check.sh，没过就不发布。
+# 检查默认不跑（每个提交合入前已过检查）；gate 打开时先跑 scripts/check.sh，没过就不发布。
 # dry_run 只算版本、编程序、核对版本并写运行摘要，不打 tag、不发 Release，可以在任意分支上跑。
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ on:
         type: boolean
         default: false
       gate:
-        description: 跑全量门禁；默认不跑，合入门禁已查过
+        description: 跑全量检查；默认不跑，合入前检查已查过
         type: boolean
         default: false
 
@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 排在门禁和构建前面：已发过版的提交尽早失败。
+  # 排在检查和构建前面：已发过版的提交尽早失败。
   version:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -93,7 +93,7 @@ jobs:
           if [[ -n $last ]]; then
             log=$(git log --no-merges --format='- %s' "$last..HEAD")
             notes=$(grep -v '^- chore(gate)' <<<"$log" || true)
-            notes=${notes:-"- 只有门禁文件的同步"}
+            notes=${notes:-"- 只有检查文件的同步"}
           else
             notes="第一个正式版本。"
           fi
@@ -133,7 +133,7 @@ jobs:
           go-version-file: go.mod
           cache: false
 
-      - name: 门禁（scripts/check.sh）
+      - name: 检查（scripts/check.sh）
         run: bash scripts/check.sh
 
   build:

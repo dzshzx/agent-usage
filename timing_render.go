@@ -22,7 +22,7 @@ var partLabels = map[string]string{
 }
 
 var bashKindLabels = map[string]string{
-	"merge_release": "合入与发版", "wait_poll": "等待轮询", "gate_test": "门禁与测试", "remote": "远端", "other": "其他",
+	"merge_release": "合入与发版", "wait_poll": "等待轮询", "gate_test": "检查与测试", "remote": "远端", "other": "其他",
 }
 
 func percentText(p *float64) string {

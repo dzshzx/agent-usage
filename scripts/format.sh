@@ -2,7 +2,7 @@
 # 统一格式化与检查入口。本仓启用哪些工具、排除哪些路径写在 scripts/format.conf，工具版本与上限在 scripts/gatelib.sh。
 # 用法：scripts/format.sh [--check | --lint]
 #   无参数：就地格式化本仓跟踪的文件与未被忽略的新文件；--check：只检查格式，不一致时列出文件并非零退出，另查排除项都还对得上文件；
-#   --lint：跑本仓启用的检查器与复杂度上限，并检查代码文件不超过行数上限，有问题时非零退出。后两种门禁用。
+#   --lint：跑本仓启用的检查器与复杂度上限，并检查代码文件不超过行数上限，有问题时非零退出。后两种检查用。
 # 格式化：prettier、shfmt、ruff format、gofmt、ktfmt；检查：shellcheck、ruff check 与 complexipy、SwiftLint、lizard、detekt、行数上限。
 # 各工具自己的配置（.prettierrc.json、.prettierignore、.editorconfig、ruff.toml 等）照常生效。
 # 本文件与 scripts/gatelib.sh 在各仓逐字节相同，由同步命令 gate-sync 从同一份源头写入，不在各仓里单独改。

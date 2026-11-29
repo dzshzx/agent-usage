@@ -1,8 +1,8 @@
 # shellcheck shell=bash
-# 门禁共用的常量与函数，由各仓的门禁脚本与 scripts/format.sh 用 source 读入，不单独运行。
+# 检查共用的常量与函数，由各仓的检查脚本与 scripts/format.sh 用 source 读入，不单独运行。
 # 本文件与 scripts/format.sh 在各仓逐字节相同，由同步命令 gate-sync 从同一份源头写入；要改就改源头再同步，
 # 不在各仓里单独改。
-# 只用 POSIX sh 语法（另用 local）：有的仓用 sh 运行门禁、对 scripts/*.sh 跑 sh -n，或要兼容 bash 3.2。
+# 只用 POSIX sh 语法（另用 local）：有的仓用 sh 运行检查、对 scripts/*.sh 跑 sh -n，或要兼容 bash 3.2。
 # 函数失败时返回非零、原因写到 stderr，不退出调用方的 shell。
 # shellcheck disable=SC2034 # 常量由读入本文件的脚本使用
 
@@ -45,7 +45,7 @@ TEST_TMPFS=/run/gotest
 # - 机器上挂了 $TEST_TMPFS 时把 TMPDIR 指到 $TEST_TMPFS/<uid>（没有就建，0700）：测试写 SQLite 这类要落盘的文件时
 #   不再等磁盘。路径固定不变，因为 Go 测试缓存把 TMPDIR 的值算进缓存条件，每次换目录就不命中。挂载点不在、
 #   目录建不成、是符号链接或不归本账户时，照常用原来的临时目录。
-# - 在 GitHub Actions 里（每晚的 CI、发版）给 GOFLAGS 追加 -count=1：合入门禁取测试缓存，只重跑受改动影响的包；
+# - 在 GitHub Actions 里（每晚的 CI、发版）给 GOFLAGS 追加 -count=1：合入前检查取测试缓存，只重跑受改动影响的包；
 #   CI 不取缓存全部重跑，兜住缓存认不到的输入。追加在原有的 GOFLAGS 后面（环境变量里的，或 go env 文件里的），
 #   不认 -count 的 go 命令忽略它。
 # 两个变量都用「变量=值 命令」的写法只交给这一条命令，不放进子 shell 里改：调用方脚本之后还会读 TMPDIR、GOFLAGS，

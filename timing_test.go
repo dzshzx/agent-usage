@@ -41,7 +41,7 @@ func turnDuration(sec, seconds int) obj {
 	return obj{"type": "system", "subtype": "turn_duration", "timestamp": at(sec), "durationMs": seconds * 1000}
 }
 
-// writeTimingSession 写一个主会话：门禁命令 30 秒、提问弹窗等用户 100 秒、等后台通知 100 秒、压缩 20 秒，
+// writeTimingSession 写一个主会话：检查命令 30 秒、提问弹窗等用户 100 秒、等后台通知 100 秒、压缩 20 秒，
 // 五次模型请求共 60 秒（其中一次带 advisor），首尾各 10 秒空档；一轮的记录是累计的，最后一条盖住 [0, 330]。
 func writeTimingSession(t *testing.T, home string) string {
 	t.Helper()
@@ -205,7 +205,7 @@ func TestTimeCommandLine(t *testing.T) {
 	}
 	bash := first["bash"].([]any)
 	if len(bash) != 1 || bash[0].(map[string]any)["kind"] != "gate_test" || bash[0].(map[string]any)["calls"] != 1.0 {
-		t.Errorf("第一段 Bash = %v，期望一次门禁与测试（后台启动的不算）", bash)
+		t.Errorf("第一段 Bash = %v，期望一次检查与测试（后台启动的不算）", bash)
 	}
 	sub := first["subagents"].(map[string]any)
 	if sub["files"] != 1.0 || sub["calls"] != 1.0 || sub["advisor"].(map[string]any)["calls"] != 1.0 ||
@@ -230,7 +230,7 @@ func TestRenderTime(t *testing.T) {
 		"  模型 18%  跑命令 9%  等后台与消息 30%  等用户 30%  压缩 6%  其他 6%",
 		"  模型调用 5 次  中位 10.0s  p90 20.0s  advisor 1 次 0.0 小时（占模型 17%）",
 		"  模型与档位  fable-5-2/high 4 次 中位 10.0s  fable-5-2/xhigh 1 次 中位 10.0s",
-		"  Bash  门禁与测试 0.0 小时（100%）",
+		"  Bash  检查与测试 0.0 小时（100%）",
 		"  子代理 0 个  模型 0.0 小时  命令 0.0 小时  advisor 0 次 0.0 小时（占模型 -）",
 	}
 	if len(got) != len(want)+1 || !equalStrings(got[1:], want) {

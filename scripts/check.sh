@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 本仓门禁：格式与 shellcheck（scripts/format.sh）、工具链为 go.mod 的 go 行固定的版本、go vet、staticcheck、
+# 本仓检查：格式与 shellcheck（scripts/format.sh）、工具链为 go.mod 的 go 行固定的版本、go vet、staticcheck、
 # go test（-race）、函数认知复杂度上限、第三方依赖与清单一致，再按 linux/amd64 与 linux/arm64 各编一份静态程序。
 # 用法：bash scripts/check.sh，失败非零退出。
 set -euo pipefail

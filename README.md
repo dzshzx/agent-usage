@@ -151,7 +151,7 @@ agent-usage status --by-session --text   # 本周期按会话看花费
 | `model_calls`、`model_call_median_seconds`、`model_call_p90_seconds` | 主会话在段内发出的模型请求数，以及单次请求从发出到最后一块内容写完的秒数                                                                                                                                                                                                                    |
 | `advisor`                                                            | 含 advisor 的请求次数、合计小时与占模型请求时间的比例；advisor 的等待算在这次请求里                                                                                                                                                                                                         |
 | `models[]`                                                           | 按模型与档位分组的请求数、合计小时与单次中位秒数，只列耗时最多的 6 组                                                                                                                                                                                                                       |
-| `bash[]`                                                             | 主会话前台 Bash 调用按用途分组的次数、小时与占比：`merge_release`（`git push`、`gh pr merge`、`gh release create`、`wt merge`、`wt land`）、`wait_poll`（`sleep`、`until` 等轮询）、`gate_test`（门禁脚本与测试、构建）、`remote`（`ssh`、`scp`、`rsync`）、`other`；从前往后取第一个匹配的 |
+| `bash[]`                                                             | 主会话前台 Bash 调用按用途分组的次数、小时与占比：`merge_release`（`git push`、`gh pr merge`、`gh release create`、`wt merge`、`wt land`）、`wait_poll`（`sleep`、`until` 等轮询）、`gate_test`（检查脚本与测试、构建）、`remote`（`ssh`、`scp`、`rsync`）、`other`；从前往后取第一个匹配的 |
 | `subagents`                                                          | 子代理日志的文件数、请求数、模型请求小时、前台工具小时与 advisor；各子代理并行，小时数是相加的，不是实际用时                                                                                                                                                                                |
 
 请求与工具调用按开始时刻归段；一轮跨过切点时按切点裁开。模型请求的起点取日志里的 `api-request` 记录，没有这类记录的旧日志算不出模型时间，落在 `other`。后台启动的命令和子代理（调用本身立刻返回）不计入 `tools`。同一条请求或工具调用被复制进多个文件时（resume、子代理续接）按 id 只计一次，留路径靠前的那份。一段长等待跨过切点时按切点裁成两截，各自再按 30 分钟判断。
@@ -209,7 +209,7 @@ agent-usage status --by-session --text   # 本周期按会话看花费
 ## 测试
 
 ```sh
-go test ./...       # 门禁：bash scripts/check.sh
+go test ./...       # 检查：bash scripts/check.sh
 ```
 
 `testdata/` 里是 Anthropic 官方价格页样本与 `--text` 的输出样本。价格页改版、解析器需要调整时，先用新页面替换对应样本，再改解析器和断言。有意改动 `--text` 时用 `UPDATE_GOLDEN=1 go test -run TestRenderTextMatchesSavedSample .` 重录输出样本，提交前看 diff。
