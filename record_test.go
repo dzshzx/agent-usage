@@ -144,7 +144,7 @@ func TestHookSessionStartRegistersTheSession(t *testing.T) {
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("登记 = %q，期望 %q", got, want)
 	}
-	// 写出的登记由入库那边按同一格式读回
+	// 写出的登记由入库侧按同一格式读出
 	rows := map[string][]accountRow{}
 	for _, line := range got {
 		if err := primary.loadAccountLine([]byte(line), rows); err != nil {
@@ -152,7 +152,7 @@ func TestHookSessionStartRegistersTheSession(t *testing.T) {
 		}
 	}
 	if r := rows[jsonText("s1")]; len(r) != 2 || r[0].account != "claude-b" || r[1].account != targetSource {
-		t.Errorf("读回 = %+v，期望 claude-b 再 %s", r, targetSource)
+		t.Errorf("读出 = %+v，期望 claude-b 再 %s", r, targetSource)
 	}
 }
 

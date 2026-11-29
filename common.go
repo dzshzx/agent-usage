@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS events (
 `
 
 // eventIndexes 是 events 表的全部索引。一条消息（ukey）在各账号之间只记一次，由唯一索引 events_ukey 保证。
-// rebuild 的几个在批量导入时先删、导完一次重建（逐行维护要随机插入）；其余两个逐行维护本来就便宜，导入时保留：
+// rebuild 的几个在批量导入时先删、导完一次重建（逐行维护要随机插入）；其余两个逐行维护开销本来就小，导入时保留：
 // 缺价的部分索引通常是空的，按出处与序号的索引随导入顺序追加。
 var eventIndexes = []struct {
 	name, ddl string
