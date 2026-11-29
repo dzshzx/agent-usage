@@ -19,10 +19,10 @@ const primaryAccount = reading.PrimaryAccount
 
 // targetSource 收 claude-switch 非账号目标（不登录 claude.ai、改用一份设置文件，比如经 API 网关用 API Key）的会话，
 // 即登记里带 "target": true 的那几段。它们照常入库，但不登记在 sources 里，报表与额度估算都看不到，也不同步给对端；
-// 留在库里是为了 resume 复制件能查到原件、不被归到主号。名字带 @，不合账号名写法，不会和真的账号撞上。
+// 留在库里是为了 resume 复制件能查到原件、不被归到主号。名字带 @，不符合账号名规则，不会和真的账号撞上。
 const targetSource = "@target"
 
-// isAccountName：能当报表来源的账号名，即 claude-switch 的名字规则（account.Valid；targetSource 不合）。
+// isAccountName：能当报表来源的账号名，即 claude-switch 的名字规则（account.Valid；targetSource 不符合）。
 func isAccountName(name string) bool { return account.Valid(name) }
 
 var (

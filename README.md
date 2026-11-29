@@ -90,7 +90,7 @@ agent-usage status --by-session --text   # 本周期按会话看花费
 
 子命令、选项、环境变量与退出码见 `agent-usage --help`。首次运行要把全部会话日志入库，几 GB 日志约一分钟，之后每次约 2 秒。入库发生在每次调用时；Claude Code 默认 30 天清理会话日志，两次调用的间隔要短于 30 天，其间的用量才能完整入库。
 
-报表列出的账号不写死（归档的除外，见下）：主号 `claude` 总在；数据目录里每个 `rate-limits.<账号>.jsonl` 各算一个；库里有 7 天窗口请求或读数的账号（会话日志里新出现的、从别的机器同步来的）也算。`--source` 可以点名任何合账号名写法的名字，没有数据的账号输出空块。
+报表列出的账号不写死（归档的除外，见下）：主号 `claude` 总在；数据目录里每个 `rate-limits.<账号>.jsonl` 各算一个；库里有 7 天窗口请求或读数的账号（会话日志里新出现的、从别的机器同步来的）也算。`--source` 可以指定任意符合账号名规则的名称，没有数据的账号会输出空块。
 
 ### 归档账号
 
@@ -198,7 +198,7 @@ agent-usage status --by-session --text   # 本周期按会话看花费
 | `usage.db`                 | SQLite 库，可直接查询做长期统计；表结构见 `common.go` 的 `schema`、`eventsTable` 与 `eventIndexes`                                                            |
 | `rate-limits.jsonl`        | 主号的读数，每行 `{"ts": 1789975427, "window": "seven_day", "used_percentage": 31, "resets_at": 1790442000}`，回落那行另带 `"dropped_from": <回落前的百分比>` |
 | `rate-limits.<账号>.jsonl` | 其他账号的读数，行格式相同；旁边的 `.state` 是上一条记下的读数，`rate-limits.lock` 是并发写入的锁                                                             |
-| `session-accounts.jsonl`   | 会话账号登记，每行 `{"ts": 1792200000.5, "session_id": "<会话 id>", "account": "claude"}`，非账号目标另带 `"target": true`；不合账号名写法的行忽略            |
+| `session-accounts.jsonl`   | 会话账号登记，每行 `{"ts": 1792200000.5, "session_id": "<会话 id>", "account": "claude"}`，非账号目标另带 `"target": true`；不符合账号名规则的行会忽略        |
 
 读数文件与登记文件是追加写的文本，入库时按行读，可以自己写入（比如从别的来源补读数），按上面的格式即可。
 

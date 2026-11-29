@@ -183,7 +183,7 @@ func TestSessionAccountAttribution(t *testing.T) {
 			},
 		},
 		{
-			// 登记里的任何账号名都按它自己的账号入库（claude-switch add 加的号）；不合账号名写法的登记忽略，会话归主号
+			// 登记里的任何账号名都按它自己的账号入库（claude-switch add 加的号）；不符合账号名规则的登记忽略，会话归主号
 			name: "registered_sessions_and_subagents_go_to_their_accounts",
 			regs: func(t *testing.T) []obj {
 				return []obj{

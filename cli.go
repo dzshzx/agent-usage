@@ -172,7 +172,7 @@ func setValueOption(args *Args, valued map[string]*string, name, value string) e
 	switch name {
 	case "--source":
 		if !isAccountName(value) {
-			return fmt.Errorf("argument --source: 不是账号名: '%s'", value)
+			return fmt.Errorf("参数 --source 不是账号名：%q", value)
 		}
 		args.Sources = append(args.Sources, value)
 	case "--split":
@@ -198,10 +198,10 @@ func setValueOption(args *Args, valued map[string]*string, name, value string) e
 // checkOptionCombos 检查选项之间的搭配；segments、time 子命令时由 --since、--until、--split 算出各段边界写进 args.Bounds。
 func checkOptionCombos(args *Args) error {
 	if args.Command == "hook" && args.HookEvent == "" {
-		return errors.New("argument hook: 要给出事件名（session-start）")
+		return errors.New("参数 hook 需要指定事件名（session-start）")
 	}
 	if args.Account != "" && (args.Command != "record" || !isAccountName(args.Account)) {
-		return fmt.Errorf("argument --account: 只用于 record，且要是账号名: '%s'", args.Account)
+		return fmt.Errorf("参数 --account 只用于 record，且须为账号名：%q", args.Account)
 	}
 	if args.PricingURL != "" && len(args.Sources) != 1 {
 		return errors.New("--pricing-url 需要配合单个 --source")
